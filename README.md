@@ -19,7 +19,16 @@ El cliente consulta el catálogo con las unidades disponibles y reserva producto
 React + Vite · Node.js + Express · MySQL 8 · Apache en Ubuntu Server
 
 ## Estado actual
-Fase 3 – Planificación. Todavía no hay código.
+Fase 4A – Seguimiento y control. Todavía no hay código.
 
 ## Documentación
-Ver la carpeta [docs/](docs/): diagrama de Gantt (gantt.xlsx).
+Carpeta [docs/](docs/):
+- Diagrama de Gantt (gantt.xlsx)
+- Seguimiento semanal (seguimiento.md)
+- Indicadores de calidad (indicadores.md)
+- Registro de pruebas (pruebas.md)
+- Registro de cambios (cambios.md)
+- Matriz de requisitos (requisitos.md)
+- Ficha de evaluación con usuarios (usuarios/ficha-evaluacion.md)
+
+Tablero de seguimiento: (se añadirá el enlace)

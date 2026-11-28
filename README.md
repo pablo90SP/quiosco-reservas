@@ -31,4 +31,4 @@ Carpeta [docs/](docs/):
 - Matriz de requisitos (requisitos.md)
 - Ficha de evaluación con usuarios (usuarios/ficha-evaluacion.md)
 
-Tablero de seguimiento: (se añadirá el enlace)
+Tablero de seguimiento: [Quiosco Reservas – Seguimiento](https://github.com/users/pablo90SP/projects/3)

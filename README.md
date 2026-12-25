@@ -19,7 +19,7 @@ El cliente consulta el catálogo con las unidades disponibles y reserva producto
 React + Vite · Node.js + Express · MySQL 8 · Apache en Ubuntu Server
 
 ## Estado actual
-Fase 4A – Seguimiento y control. Todavía no hay código.
+Fase 5B – Calendario de reservas en JavaScript, en la carpeta Prototipo.
 
 ## Documentación
 Carpeta [docs/](docs/):

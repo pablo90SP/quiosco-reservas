@@ -1,50 +1,29 @@
-function obtenerCelda(evento) {
-    return evento.target.closest("td[data-fecha]");
-}
-
 tabla.addEventListener("click", evento => {
-    const celda = obtenerCelda(evento);
-    if (!celda) {
-        return;
-    }
+  const celda = evento.target.closest("td[data-fecha]");
+  if (!celda) return;
 
-    const fecha = celda.dataset.fecha;
-    const estado = obtenerEstado(fecha);
+  const fecha = celda.dataset.fecha;
+  const motivo = obtenerEstado(fecha).motivo;
 
-    if (estado.motivo !== "") {
-        mostrarMensaje(`No se puede reservar el ${fechaEnTexto(fecha)}: ${estado.motivo}.`);
-        return;
-    }
+  if (motivo) {
+    mostrarMensaje(`No se puede reservar el ${fechaEnTexto(fecha)}: ${motivo}.`);
+    return;
+  }
 
-    const anterior = tabla.querySelector(".seleccionado");
-    if (anterior) {
-        anterior.classList.remove("seleccionado");
-    }
-
-    celda.classList.remove("resaltado");
-    celda.classList.add("seleccionado");
-    fechaSeleccionada = fecha;
-    campoFecha.value = fecha;
-    console.log(`Día seleccionado: ${fechaEnTexto(fecha)}`);
-    mostrarMensaje("");
-    mostrarFranjas(fecha);
+  fechaSeleccionada = fecha;
+  campoFecha.value = fecha;
+  console.log(`Día seleccionado: ${fechaEnTexto(fecha)}`);
+  mostrarMensaje("");
+  mostrarFranjas(fecha);
+  dibujarCalendario();
 });
 
 tabla.addEventListener("mouseover", evento => {
-    const celda = obtenerCelda(evento);
-    if (!celda) {
-        return;
-    }
-
-    const reservable = obtenerEstado(celda.dataset.fecha).motivo === "";
-    if (reservable && celda.dataset.fecha !== fechaSeleccionada) {
-        celda.classList.add("resaltado");
-    }
+  const celda = evento.target.closest(".disponible:not(.seleccionado)");
+  if (celda) celda.classList.add("resaltado");
 });
 
 tabla.addEventListener("mouseout", evento => {
-    const celda = obtenerCelda(evento);
-    if (celda) {
-        celda.classList.remove("resaltado");
-    }
+  const celda = evento.target.closest(".resaltado");
+  if (celda) celda.classList.remove("resaltado");
 });

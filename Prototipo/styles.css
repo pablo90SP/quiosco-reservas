@@ -1,0 +1,115 @@
+@font-face { font-family: "Fredoka"; font-weight: 600; src: url("fonts/fredoka-latin-600-normal.woff2"); }
+@font-face { font-family: "Fredoka"; font-weight: 700; src: url("fonts/fredoka-latin-700-normal.woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 400; src: url("fonts/nunito-latin-400-normal.woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 600; src: url("fonts/nunito-latin-600-normal.woff2"); }
+
+:root {
+  --morado: #6a2c9e;
+  --naranja: #f28c28;
+  --celeste: #5bc0eb;
+  --tinta: #1e1b2e;
+  --papel: #fff8ee;
+  --verde: #2e9e5b;
+  --gris: #e5e0da;
+  --borde-input: #b8afa6;
+  --fuente-titulos: "Fredoka", sans-serif;
+  --fuente-texto: "Nunito", sans-serif;
+  --radio-tarjeta: 16px;
+  --radio-input: 12px;
+  --radio-boton: 999px;
+}
+
+:root,
+[data-bs-theme="light"] {
+  --bs-primary-rgb: 106, 44, 158;
+  --bs-warning-rgb: 242, 140, 40;
+  --bs-info-rgb: 91, 192, 235;
+  --bs-dark-rgb: 30, 27, 46;
+  --bs-success-rgb: 46, 158, 91;
+  --bs-secondary-bg-rgb: 229, 224, 218;
+  --bs-success-bg-subtle: #d3f2e0;
+  --bs-success-text-emphasis: #1b6b3c;
+  --bs-warning-bg-subtle: #fde2c7;
+  --bs-warning-text-emphasis: #8a4b08;
+  --bs-body-bg: var(--papel);
+  --bs-body-color: var(--tinta);
+  --bs-body-font-family: var(--fuente-texto);
+  --bs-link-color-rgb: 106, 44, 158;
+  --bs-link-hover-color-rgb: 30, 27, 46;
+}
+
+h1, h2, h3 { font-family: var(--fuente-titulos); font-weight: 600; }
+h1 { font-size: clamp(2.125rem, 9vw, 2.75rem); font-weight: 700; } 
+h2 { font-size: 1.875rem; } 
+h3, .h3 { font-size: 1.375rem; } 
+.navbar-brand { font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.75rem; }
+.form-label { font-size: 0.875rem; font-weight: 600; } 
+
+.navbar { --bs-navbar-color: var(--tinta); --bs-navbar-hover-color: var(--morado); }
+
+.btn {
+  --bs-btn-font-family: var(--fuente-titulos);
+  --bs-btn-font-weight: 600;
+  --bs-btn-border-radius: var(--radio-boton);
+  --bs-btn-padding-x: 1.75rem;
+  --bs-btn-padding-y: 0.6rem;
+}
+.btn-primary {
+  --bs-btn-bg: var(--morado);
+  --bs-btn-border-color: var(--morado);
+  --bs-btn-hover-bg: var(--tinta);
+  --bs-btn-hover-border-color: var(--tinta);
+  --bs-btn-active-bg: var(--tinta);
+  --bs-btn-active-border-color: var(--tinta);
+  --bs-btn-disabled-bg: var(--gris);
+  --bs-btn-disabled-border-color: var(--gris);
+  --bs-btn-disabled-color: #6b6670;
+  --bs-btn-disabled-opacity: 1;
+}
+.btn-primary:hover { box-shadow: 0 4px 0 var(--morado); }
+
+.card {
+  --bs-card-bg: #fff;
+  --bs-card-border-color: var(--tinta);
+  --bs-card-border-width: 2px;
+  --bs-card-border-radius: var(--radio-tarjeta);
+  --bs-card-inner-border-radius: 14px;
+}
+.card:target { outline: 4px solid var(--morado); } 
+
+.form-control, .form-select {
+  border: 2px solid var(--borde-input);
+  border-radius: var(--radio-input);
+  padding-block: 0.6rem;
+  background-color: #fff;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--morado);
+  box-shadow: 0 0 0 3px rgba(106, 44, 158, 0.25);
+}
+
+.badge { --bs-badge-font-size: 0.875rem; --bs-badge-font-weight: 600; --bs-badge-padding-x: 0.9rem; --bs-badge-padding-y: 0.5rem; }
+
+.pagination {
+  --bs-pagination-color: var(--morado);
+  --bs-pagination-hover-color: var(--tinta);
+  --bs-pagination-active-bg: var(--morado);
+  --bs-pagination-active-border-color: var(--morado);
+}
+
+#slide1:checked ~ .carousel-inner .carousel-item:nth-child(1),
+#slide2:checked ~ .carousel-inner .carousel-item:nth-child(2),
+#slide3:checked ~ .carousel-inner .carousel-item:nth-child(3) { display: block; }
+.carousel label { cursor: pointer; }
+.carousel:focus-within { outline: 3px solid var(--morado); }
+
+.precio { color: var(--morado); font-weight: 600; }
+
+#tabla-calendario { table-layout: fixed; }
+#tabla-calendario .disponible { background-color: #d3f2e0; color: #1b6b3c; }
+#tabla-calendario .completo, .leyenda-completo { background-color: #f8d3d3; color: #9c1f1f; }
+#tabla-calendario .no-disponible { background-color: var(--gris); color: #5a5560; }
+#tabla-calendario .disponible { cursor: pointer; }
+#tabla-calendario .hoy { outline: 3px solid var(--tinta); outline-offset: -3px; font-weight: 600; }
+#tabla-calendario .resaltado { background-color: var(--celeste); color: var(--tinta); }
+#tabla-calendario .seleccionado { background-color: var(--morado); color: #fff; }
